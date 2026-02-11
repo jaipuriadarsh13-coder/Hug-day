@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Digital Hug | For You</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Space+Mono&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Background Canvas -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Soft Tech Boot Screen -->
+    <div id="boot-screen">
+        <div class="terminal-container">
+            <div id="terminal-content"></div>
+            <span class="cursor">_</span>
+        </div>
+    </div>
+
+    <!-- Main Content (Hidden initially) -->
+    <main id="main-content" class="hidden">
+
+        <!-- Hero / Intro -->
+        <section id="hero" class="fade-in-section">
+            <div class="container">
+                <h1>Hug Protocol <span class="badge">Active</span></h1>
+                <p class="subtitle">Digital warmth, loaded.</p>
+            </div>
+        </section>
+
+        <!-- Warm Appreciation Section (Visual Overhaul) -->
+        <section id="appreciation" class="fade-in-section">
+            <div class="container">
+                <h2>You Are...</h2>
+                <div class="card-grid visual-grid">
+                    <div class="card visual-card">
+                        <div class="huge-icon">✨</div>
+                        <h3>Radiance</h3>
+                    </div>
+                    <div class="card visual-card">
+                        <div class="huge-icon">🏠</div>
+                        <h3>Home</h3>
+                    </div>
+                    <div class="card visual-card">
+                        <div class="huge-icon">🛡️</div>
+                        <h3>Safe</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Hug Moment (CORE) -->
+        <section id="hug-interaction" class="fade-in-section">
+            <div class="container">
+                <div class="hug-container">
+                    <button id="hug-btn" class="glow-button">
+                        <span class="btn-text">Send Hug 🤗</span>
+                        <div class="btn-glow"></div>
+                    </button>
+                    <p class="instruction">Press for warmth</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Minigame Section -->
+        <section id="minigame-section" class="fade-in-section">
+            <div class="container">
+                <button id="start-game-btn" class="secondary-button">Play "Catch the Heart"</button>
+            </div>
+        </section>
+
+        <!-- Gamer + Tech Profile Panel -->
+        <section id="profile" class="fade-in-section">
+            <div class="container">
+                <div class="profile-panel">
+                    <div class="profile-header">
+                        <div class="avatar-placeholder">👩‍💻</div>
+                        <div class="status-indicator"></div>
+                    </div>
+                    <ul class="stats-list">
+                        <li>
+                            <span class="label">Favorite Game</span>
+                            <span class="value">Valorant</span>
+                        </li>
+                        <li>
+                            <span class="label">Coding Skill</span>
+                            <span class="value highlight">Legendary</span>
+                        </li>
+                        <li>
+                            <span class="label">Comfort Aura</span>
+                            <span class="value">Active</span>
+                        </li>
+                        <li>
+                            <span class="label">Hug Power</span>
+                            <span class="value">Infinite</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hug Letter Section -->
+        <section id="letter" class="fade-in-section">
+            <div class="container">
+                <div class="letter-content">
+                    <p class="typewriter-text" id="letter-text"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cozy Ending Screen -->
+        <footer id="ending">
+            <div class="container">
+                <div class="looping-heart">❤️</div>
+                <p>Sending warm thoughts, always.</p>
+            </div>
+        </footer>
+
+    </main>
+
+    <!-- Modal for Hug Message -->
+    <div id="hug-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-body">
+                <h2>🤗 *Squeeeeze*</h2>
+                <p>Sending you all the warmth in the world right now.</p>
+                <div class="hearts-animation"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio (Optional - Hidden) -->
+    <!-- <audio id="bg-music" loop>
+        <source src="warm-ambient.mp3" type="audio/mpeg">
+    </audio> -->
+
+    <!-- Minigame Overlay -->
+    <div id="game-overlay" class="hidden">
+        <div class="game-ui">
+            <div class="score-board">Score: <span id="score">0</span></div>
+            <div class="timer-board">Time: <span id="timer">15</span>s</div>
+            <button id="close-game" class="icon-btn">&times;</button>
+        </div>
+        <div id="game-area"></div>
+        <div id="game-over-screen" class="hidden">
+            <h2>Time's Up!</h2>
+            <p>You caught <span id="final-score">0</span> hearts!</p>
+            <p>You have infinite warmth capacity.</p>
+            <div class="game-over-buttons">
+                <button id="restart-btn" class="glow-button small">Play Again</button>
+                <button id="back-home-btn" class="secondary-button small">Back</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
